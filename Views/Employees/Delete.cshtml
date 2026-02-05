@@ -1,0 +1,63 @@
+@model EmployeeDirectory.Models.Employee
+@{
+    ViewBag.Title = "Delete Employee";
+}
+
+<!-- Page Header -->
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Employees</a></li>
+            <li class="breadcrumb-item active">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-4 mb-4">
+                    <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+                </div>
+                
+                <h3 class="mb-3">Delete Employee?</h3>
+                <p class="text-muted mb-4">
+                    Are you sure you want to delete this employee? This action cannot be undone.
+                </p>
+
+                <!-- Employee Details -->
+                <div class="bg-light rounded p-3 mb-4 text-start">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="bi bi-person text-primary"></i>
+                        </div>
+                        <div>
+                            <strong>@Model.FullName</strong>
+                            <br />
+                            <small class="text-muted">@Model.JobTitle</small>
+                            <br />
+                            <span class="badge bg-secondary">@Model.DepartmentName</span>
+                        </div>
+                    </div>
+                </div>
+
+                @using (Html.BeginForm("Delete", "Employees", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.EmployeeId)
+
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Yes, Delete
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg me-1"></i>Cancel
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

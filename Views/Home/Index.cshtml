@@ -1,0 +1,192 @@
+@{
+    ViewBag.Title = "Dashboard";
+    var stats = ViewBag.Statistics as EmployeeDirectory.Models.EmployeeStatistics;
+    var employees = ViewBag.RecentEmployees as System.Collections.Generic.List<EmployeeDirectory.Models.Employee>;
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Welcome to the Employee Directory</p>
+    </div>
+    <a href="@Url.Action("Create", "Employees")" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i>Add Employee
+    </a>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>@ViewBag.Error
+        <p class="mb-0 mt-2"><small>Please check your database connection settings in Web.config.</small></p>
+    </div>
+}
+else if (stats != null)
+{
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-people text-primary fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1">Total Employees</h6>
+                            <h3 class="mb-0">@stats.TotalEmployees</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-building text-success fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1">Departments</h6>
+                            <h3 class="mb-0">@stats.ActiveDepartments</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-person-plus text-info fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1">New Hires (90 days)</h6>
+                            <h3 class="mb-0">@stats.NewHires</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-currency-pound text-warning fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1">Avg. Salary</h6>
+                            <h3 class="mb-0">@stats.FormattedAverageSalary</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links & API Info -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0"><i class="bi bi-lightning-charge me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Create", "Employees")" class="btn btn-outline-primary">
+                            <i class="bi bi-person-plus me-2"></i>Add New Employee
+                        </a>
+                        <a href="@Url.Action("Index", "Employees")" class="btn btn-outline-secondary">
+                            <i class="bi bi-search me-2"></i>Search Employees
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0"><i class="bi bi-code-slash me-2"></i>REST API</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">This application includes a full REST API:</p>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <code class="bg-light px-2 py-1 rounded">GET /api/employees</code>
+                            <small class="text-muted ms-2">List all employees</small>
+                        </li>
+                        <li class="mb-2">
+                            <code class="bg-light px-2 py-1 rounded">POST /api/employees</code>
+                            <small class="text-muted ms-2">Create employee</small>
+                        </li>
+                        <li class="mb-2">
+                            <code class="bg-light px-2 py-1 rounded">PUT /api/employees/{id}</code>
+                            <small class="text-muted ms-2">Update employee</small>
+                        </li>
+                        <li>
+                            <code class="bg-light px-2 py-1 rounded">DELETE /api/employees/{id}</code>
+                            <small class="text-muted ms-2">Delete employee</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Employees Table -->
+    @if (employees != null && employees.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>All Employees</h5>
+                <a href="@Url.Action("Index", "Employees")" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Job Title</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var emp in employees.Take(5))
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@emp.FullName</strong>
+                                    </td>
+                                    <td>@emp.JobTitle</td>
+                                    <td>
+                                        <span class="badge bg-secondary">@emp.DepartmentName</span>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:@emp.Email">@emp.Email</a>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="@Url.Action("Details", "Employees", new { id = emp.EmployeeId })" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Edit", "Employees", new { id = emp.EmployeeId })" 
+                                           class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+}

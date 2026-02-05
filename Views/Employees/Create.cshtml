@@ -1,0 +1,123 @@
+@model EmployeeDirectory.Models.Employee
+@{
+    ViewBag.Title = "Add Employee";
+}
+
+<!-- Page Header -->
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Employees</a></li>
+            <li class="breadcrumb-item active">Add Employee</li>
+        </ol>
+    </nav>
+    <h1 class="h2 mb-1">Add New Employee</h1>
+    <p class="text-muted mb-0">Fill in the details below to create a new employee record</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                @using (Html.BeginForm("Create", "Employees", FormMethod.Post, new { @class = "needs-validation" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="row g-3">
+                        <!-- First Name -->
+                        <div class="col-md-6">
+                            <label class="form-label">First Name <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", type = "tel", placeholder = "+44 20 7123 4567" })
+                            @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Job Title -->
+                        <div class="col-md-6">
+                            <label class="form-label">Job Title <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(m => m.JobTitle, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Department -->
+                        <div class="col-md-6">
+                            <label class="form-label">Department <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(m => m.DepartmentId, 
+                                ViewBag.Departments as SelectList, 
+                                "Select Department", 
+                                new { @class = "form-select", required = "required" })
+                            @Html.ValidationMessageFor(m => m.DepartmentId, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Hire Date -->
+                        <div class="col-md-6">
+                            <label class="form-label">Hire Date <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.HireDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                            @Html.ValidationMessageFor(m => m.HireDate, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="col-md-6">
+                            <label class="form-label">Salary (Annual)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">£</span>
+                                @Html.TextBoxFor(m => m.Salary, new { @class = "form-control", type = "number", step = "1000", min = "0" })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Salary, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>Create Employee
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg me-1"></i>Cancel
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Sidebar -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm bg-light">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="bi bi-lightbulb me-2"></i>Tips
+                </h6>
+                <ul class="small text-muted mb-0">
+                    <li class="mb-2">Fields marked with <span class="text-danger">*</span> are required.</li>
+                    <li class="mb-2">Email addresses must be unique across all employees.</li>
+                    <li class="mb-2">Phone numbers should include the country code.</li>
+                    <li>Salary is optional and will not be displayed publicly.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
